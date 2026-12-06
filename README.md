@@ -25,13 +25,54 @@ From the release page, download these three files into one folder, such as Downl
 | Older Intel Mac (About This Mac shows **Processor ... Intel**) | `wpspike-macos-intel` |
 | Windows PC | `wpspike-windows-x86_64.exe` |
 
+## Check your downloads
+
+This makes sure the files arrived complete and unchanged. Do it every time you
+download a new version.
+
+**On a Mac:**
+
+1. Open **Terminal** (press Command + Space, type *Terminal*, press Return).
+2. Type `cd ` (with a space after it), drag your downloads folder into the
+   Terminal window, and press Return.
+3. Paste this line and press Return:
+
+   ```sh
+   shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+   ```
+
+   It should print **OK** next to each file you downloaded. If any says
+   **FAILED**, download that file again.
+
+Keep this Terminal window open for Step 2.
+
+**On Windows:**
+
+1. Open your downloads folder in File Explorer.
+2. Right-click an empty space in the folder and choose **Open in Terminal**.
+   If the window's tab says **Command Prompt**, type `powershell` and press Enter.
+3. Paste this line and press Enter:
+
+   ```powershell
+   Get-FileHash .\Waypoint-unsigned.ipa, .\wpspike-windows-x86_64.exe -Algorithm SHA256
+   ```
+
+4. Open `SHA256SUMS.txt` in Notepad. For each of the two files, check that the
+   long code printed matches the one next to its name. If one doesn't, download
+   that file again.
+
+Keep this window open for Step 2.
+
 ## Step 1: Put the app on your iPhone
 
 1. Plug the iPhone into the computer and unlock it. If the phone asks
    **Trust This Computer?**, tap **Trust** and enter your passcode.
-2. Download and install [Sideloadly](https://sideloadly.app/).
-   - **Windows only:** first install **iTunes** and **iCloud** from apple.com.
-     The Microsoft Store versions don't work with Sideloadly.
+2. Download and install Sideloadly from its official site,
+   [sideloadly.io](https://sideloadly.io/). Don't use other download sites:
+   you'll type your Apple ID password into it.
+   - **Windows only:** first install **iTunes** and **iCloud** using the links
+     on [sideloadly.io](https://sideloadly.io/). The Microsoft Store versions
+     don't work with Sideloadly.
 3. Open Sideloadly. Your iPhone should appear in the device list.
 4. Drag `Waypoint-unsigned.ipa` onto the Sideloadly window.
 5. Type your Apple ID email, click **Start**, and enter your Apple ID password
@@ -49,43 +90,27 @@ Keep the iPhone plugged in and unlocked for this whole step.
 
 ### On a Mac
 
-1. Open **Terminal** (press Command + Space, type *Terminal*, press Return).
-2. Type `cd ` (with a space after it), drag your downloads folder into the
-   Terminal window, and press Return.
-3. Copy and paste these lines one at a time, pressing Return after each.
-   Intel Mac users: replace `wpspike-macos` with `wpspike-macos-intel` everywhere.
+In the Terminal window from [Check your downloads](#check-your-downloads),
+paste these lines one at a time, pressing Return after each.
+Intel Mac users: replace `wpspike-macos` with `wpspike-macos-intel` everywhere.
 
-   ```sh
-   shasum -a 256 -c SHA256SUMS.txt --ignore-missing
-   chmod +x wpspike-macos
-   xattr -d com.apple.quarantine wpspike-macos
-   ./wpspike-macos setup
-   ```
+```sh
+chmod +x wpspike-macos
+xattr -d com.apple.quarantine wpspike-macos
+./wpspike-macos setup
+```
 
-   - The first line should print **OK** next to each file you downloaded.
-     If any says **FAILED**, download that file again.
-   - If the `xattr` line says *No such xattr*, that's fine. Carry on.
+If the `xattr` line says *No such xattr*, that's fine. Carry on.
 
 ### On Windows
 
-1. Open your downloads folder in File Explorer.
-2. Right-click an empty space in the folder and choose **Open in Terminal**.
-3. Run:
+In the window from [Check your downloads](#check-your-downloads), run:
 
-   ```powershell
-   Get-FileHash .\wpspike-windows-x86_64.exe -Algorithm SHA256
-   ```
+```powershell
+.\wpspike-windows-x86_64.exe setup
+```
 
-   Open `SHA256SUMS.txt` in Notepad and check that the long code printed
-   matches the one next to `wpspike-windows-x86_64.exe`. If it doesn't,
-   download the file again.
-4. Run:
-
-   ```powershell
-   .\wpspike-windows-x86_64.exe setup
-   ```
-
-   If Windows shows **Windows protected your PC**, click **More info → Run anyway**.
+If Windows shows **Windows protected your PC**, click **More info → Run anyway**.
 
 ### If it asks for Developer Mode
 
@@ -123,9 +148,10 @@ A paid Apple Developer account makes the app last a year instead of 7 days.
 
 ## Updating to a new version
 
-Download the new `Waypoint-unsigned.ipa` from the
-[latest release](../../releases/latest) and install it over the old one with
-Sideloadly, the same way you renew.
+1. Download the new `Waypoint-unsigned.ipa` and `SHA256SUMS.txt` from the
+   [latest release](../../releases/latest).
+2. [Check your downloads](#check-your-downloads) again.
+3. Install it over the old one with Sideloadly, the same way you renew.
 
 ## Problems
 
