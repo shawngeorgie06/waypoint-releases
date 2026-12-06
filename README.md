@@ -149,8 +149,12 @@ A paid Apple Developer account makes the app last a year instead of 7 days.
 ## Updating to a new version
 
 1. Download the new `Waypoint-unsigned.ipa` and `SHA256SUMS.txt` from the
-   [latest release](../../releases/latest).
-2. [Check your downloads](#check-your-downloads) again.
+   [latest release](../../releases/latest), replacing the old copies.
+2. Check the new app file. In the folder with the downloads:
+   - **Mac** (Terminal): `grep ' Waypoint-unsigned.ipa$' SHA256SUMS.txt | shasum -a 256 -c`
+     should print **OK**.
+   - **Windows** (PowerShell): `Get-FileHash .\Waypoint-unsigned.ipa -Algorithm SHA256`
+     should print the code next to `Waypoint-unsigned.ipa` in `SHA256SUMS.txt`.
 3. Install it over the old one with Sideloadly, the same way you renew.
 
 ## Problems
