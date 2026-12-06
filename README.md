@@ -1,75 +1,138 @@
 # Waypoint
 
-Install files for Waypoint on iPhone. Download everything from the
-[latest release](../../releases/latest).
+How to install Waypoint on your iPhone. It takes about 20 minutes the first time.
 
-## What you need
+**[Download the latest release](../../releases/latest)**
 
-- An iPhone on iOS 17 or later, and a USB cable that carries data
-- A Mac (macOS 14 or later) or a Windows x64 PC
-- An Apple ID
+## Before you start
 
-## Downloads
+You need:
 
-Get `Waypoint-unsigned.ipa`, `SHA256SUMS.txt`, and the setup tool for your computer:
+- An iPhone on iOS 17 or newer
+- A USB cable that can transfer data (some charging-only cables can't)
+- A Mac (macOS 14 or newer) or a Windows PC
+- An Apple ID (a free one works)
 
-| Computer | Setup tool |
+From the release page, download these three files into one folder, such as Downloads:
+
+1. `Waypoint-unsigned.ipa` (the app)
+2. `SHA256SUMS.txt` (used to check the downloads)
+3. The setup tool for your computer:
+
+| Your computer | Download |
 | --- | --- |
-| Mac with Apple silicon (About This Mac shows "Chip") | `wpspike-macos` |
-| Intel Mac (About This Mac shows "Processor: Intel") | `wpspike-macos-intel` |
-| Windows x64 | `wpspike-windows-x86_64.exe` |
+| Mac with an M-series chip (Apple menu → About This Mac shows **Chip**) | `wpspike-macos` |
+| Older Intel Mac (About This Mac shows **Processor ... Intel**) | `wpspike-macos-intel` |
+| Windows PC | `wpspike-windows-x86_64.exe` |
 
-## 1. Install the app
+## Step 1: Put the app on your iPhone
 
-Plug in and unlock the iPhone. Tap **Trust** if it asks.
+1. Plug the iPhone into the computer and unlock it. If the phone asks
+   **Trust This Computer?**, tap **Trust** and enter your passcode.
+2. Download and install [Sideloadly](https://sideloadly.app/).
+   - **Windows only:** first install **iTunes** and **iCloud** from apple.com.
+     The Microsoft Store versions don't work with Sideloadly.
+3. Open Sideloadly. Your iPhone should appear in the device list.
+4. Drag `Waypoint-unsigned.ipa` onto the Sideloadly window.
+5. Type your Apple ID email, click **Start**, and enter your Apple ID password
+   (and the verification code, if asked). Sideloadly uses your Apple ID only
+   to sign the app.
+6. Wait for **Done**. Waypoint now appears on your home screen.
+7. Tap Waypoint. If the phone says **Untrusted Developer**, go to
+   **Settings → General → VPN & Device Management**, tap your Apple ID, then tap **Trust**.
 
-1. Install [Sideloadly](https://sideloadly.app/). On Windows, also install the
-   Apple-distributed versions of iTunes and iCloud (not the Microsoft Store versions).
-2. Open Sideloadly and select your iPhone.
-3. Drag `Waypoint-unsigned.ipa` into it, enter your Apple ID, and press **Start**.
-4. If the iPhone says **Untrusted Developer**, go to
-   **Settings → General → VPN & Device Management** and trust your Apple ID.
+If iOS mentions **Developer Mode**, that's expected. Step 2 deals with it.
 
-[AltStore](https://faq.altstore.io/) works too if you already use it.
+## Step 2: Run the setup tool (once)
 
-## 2. Run setup once
+Keep the iPhone plugged in and unlocked for this whole step.
 
-Keep the iPhone plugged in and unlocked. Open a terminal in the folder with the downloads.
+### On a Mac
 
-**Mac (Apple silicon).** For an Intel Mac, use `wpspike-macos-intel` instead.
+1. Open **Terminal** (press Command + Space, type *Terminal*, press Return).
+2. Type `cd ` (with a space after it), drag your downloads folder into the
+   Terminal window, and press Return.
+3. Copy and paste these lines one at a time, pressing Return after each.
+   Intel Mac users: replace `wpspike-macos` with `wpspike-macos-intel` everywhere.
 
-```sh
-shasum -a 256 -c SHA256SUMS.txt --ignore-missing
-chmod +x wpspike-macos
-xattr -d com.apple.quarantine wpspike-macos
-./wpspike-macos setup
-```
+   ```sh
+   shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+   chmod +x wpspike-macos
+   xattr -d com.apple.quarantine wpspike-macos
+   ./wpspike-macos setup
+   ```
 
-If `xattr` says the attribute isn't there, carry on.
+   - The first line should print **OK** next to each file you downloaded.
+     If any says **FAILED**, download that file again.
+   - If the `xattr` line says *No such xattr*, that's fine. Carry on.
 
-**Windows (PowerShell)**
+### On Windows
 
-```powershell
-Get-FileHash .\wpspike-windows-x86_64.exe -Algorithm SHA256
-.\wpspike-windows-x86_64.exe setup
-```
+1. Open your downloads folder in File Explorer.
+2. Right-click an empty space in the folder and choose **Open in Terminal**.
+3. Run:
 
-Compare the hash with the line in `SHA256SUMS.txt`. If SmartScreen stops it, choose
-**More info → Run anyway**.
+   ```powershell
+   Get-FileHash .\wpspike-windows-x86_64.exe -Algorithm SHA256
+   ```
 
-If the tool says Developer Mode is off, turn it on in
-**Settings → Privacy & Security → Developer Mode**, let the iPhone restart, unlock it,
-and run the same command again. Wait for **Setup complete**.
+   Open `SHA256SUMS.txt` in Notepad and check that the long code printed
+   matches the one next to `wpspike-windows-x86_64.exe`. If it doesn't,
+   download the file again.
+4. Run:
 
-## 3. Connect LocalDevVPN
+   ```powershell
+   .\wpspike-windows-x86_64.exe setup
+   ```
 
-Install [LocalDevVPN](https://apps.apple.com/app/id6755608044) from the App Store,
-approve its VPN configuration, and connect. Open Waypoint and allow Local Network
-access if asked. Stay on Wi-Fi when you start using the app.
+   If Windows shows **Windows protected your PC**, click **More info → Run anyway**.
 
-## Renewing
+### If it asks for Developer Mode
 
-With a free Apple ID, the app stops opening after 7 days. Re-sign
-`Waypoint-unsigned.ipa` with the same tool and Apple ID and install it over the
-existing app. **Don't delete Waypoint first.** Deleting it removes the setup from
-step 2, and you'd have to run it again.
+The setup tool will tell you if Developer Mode is off. On the iPhone:
+
+1. Open **Settings → Privacy & Security → Developer Mode** and turn it on.
+2. The phone restarts. Unlock it and tap **Turn On** when asked.
+3. Run the same `setup` command again.
+
+Setup is finished when you see **Setup complete**. You can unplug the phone now.
+You only need to run setup again if you delete the app.
+
+## Step 3: Install LocalDevVPN
+
+1. On the iPhone, install [LocalDevVPN](https://apps.apple.com/app/id6755608044)
+   from the App Store.
+2. Open it and connect. Tap **Allow** when iOS asks to add a VPN configuration.
+3. Open Waypoint. If it asks to find devices on your local network, tap **Allow**.
+4. Be on Wi-Fi when you start using Waypoint.
+
+Waypoint's **Settings → Setup** page checks each step and shows what to do next.
+
+## Every 7 days: renew the app
+
+With a free Apple ID, apps you install yourself stop opening after 7 days.
+To renew:
+
+1. Plug the iPhone in and open Sideloadly.
+2. Drag in `Waypoint-unsigned.ipa` again with the **same Apple ID** and click **Start**.
+
+**Don't delete Waypoint before renewing.** Installing over it keeps your setup.
+If you delete it, you'll have to run Step 2 again.
+
+A paid Apple Developer account makes the app last a year instead of 7 days.
+
+## Updating to a new version
+
+Download the new `Waypoint-unsigned.ipa` from the
+[latest release](../../releases/latest) and install it over the old one with
+Sideloadly, the same way you renew.
+
+## Problems
+
+| What you see | What to do |
+| --- | --- |
+| Sideloadly doesn't show the iPhone | Unlock the phone, tap **Trust**, try another cable. On Windows, make sure iTunes from apple.com is installed. |
+| Waypoint won't open after a week | The 7 days are up. Renew it (see above). |
+| Setup says it can't find the app | Unlock the phone and run setup again. If Sideloadly changed the app's ID, run `setup <the-app-id>` with the ID Sideloadly showed. |
+| Setup keeps stopping at Developer Mode | Finish turning on Developer Mode after the restart, then run setup again. |
+| Waypoint says it can't connect | Open LocalDevVPN and make sure it says **Connected**, and join Wi-Fi. |
