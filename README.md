@@ -13,17 +13,24 @@ You need:
 - A Mac (macOS 14 or newer) or a Windows PC
 - An Apple ID (a free one works)
 
-From the release page, download these three files into one folder, such as Downloads:
+## Which files to download
 
-1. `Waypoint-unsigned.ipa` (the app)
+Open the **[latest release](../../releases/latest)** and scroll down to
+**Assets** (click it if the list is collapsed). Download these three files into
+one folder, such as Downloads:
+
+1. `Waypoint-unsigned.ipa` (the app, everyone needs it)
 2. `SHA256SUMS.txt` (used to check the downloads)
-3. The setup tool for your computer:
+3. The setup tool for your computer, just one of these:
 
 | Your computer | Download |
 | --- | --- |
 | Mac with an M-series chip (Apple menu → About This Mac shows **Chip**) | `wpspike-macos` |
 | Older Intel Mac (About This Mac shows **Processor ... Intel**) | `wpspike-macos-intel` |
 | Windows PC | `wpspike-windows-x86_64.exe` |
+
+Skip **Source code (zip)** and **Source code (tar.gz)**. GitHub adds those to
+every release automatically; they don't contain anything to install.
 
 ## Check your downloads
 
