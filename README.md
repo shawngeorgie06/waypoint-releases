@@ -95,19 +95,14 @@ Keep this window open for Step 2.
    if asked). Sideloadly uses your Apple ID only to sign the app. If it asks to
    enable daemon auto-start, click **Yes**.
 8. Wait for **Done**. Waypoint now appears on your home screen.
-9. **Write down the app ID.** Scroll up in Sideloadly's log (the text box at the
-   bottom) to the line that starts with **Got bundle ID**, for example
-   `Got bundle ID com.waypoint.LocationLab.AB12CD34EF`. Copy the part after
-   **Got bundle ID**. You need it in Step 2.
-10. Tap Waypoint. If the phone says **Untrusted Developer**, go to
-    **Settings → General → VPN & Device Management**, tap your Apple ID, then tap **Trust**.
+9. Tap Waypoint. If the phone says **Untrusted Developer**, go to
+   **Settings → General → VPN & Device Management**, tap your Apple ID, then tap **Trust**.
 
 If iOS mentions **Developer Mode**, that's expected. Step 2 deals with it.
 
 ## Step 2: Run the setup tool (once)
 
-Keep the iPhone plugged in and unlocked for this whole step. In the commands
-below, replace `YOUR-APP-ID` with the app ID you copied at the end of Step 1.
+Keep the iPhone plugged in and unlocked for this whole step.
 
 ### On a Mac
 
@@ -118,7 +113,7 @@ Intel Mac users: replace `wpspike-macos` with `wpspike-macos-intel` everywhere.
 ```sh
 chmod +x wpspike-macos
 xattr -d com.apple.quarantine wpspike-macos
-./wpspike-macos setup YOUR-APP-ID
+./wpspike-macos setup
 ```
 
 If the `xattr` line says *No such xattr*, that's fine. Carry on.
@@ -128,7 +123,7 @@ If the `xattr` line says *No such xattr*, that's fine. Carry on.
 In the window from [Check your downloads](#check-your-downloads), run:
 
 ```powershell
-.\wpspike-windows-x86_64.exe setup YOUR-APP-ID
+.\wpspike-windows-x86_64.exe setup
 ```
 
 If Windows shows **Windows protected your PC**, click **More info → Run anyway**.
@@ -141,7 +136,8 @@ The setup tool will tell you if Developer Mode is off. On the iPhone:
 2. The phone restarts. Unlock it and tap **Turn On** when asked.
 3. Run the same `setup` command again.
 
-Setup is finished when you see **Setup complete**. You can unplug the phone now.
+Setup finds Waypoint on the phone by itself, even though Sideloadly changes its
+ID. Setup is finished when you see **Setup complete**. You can unplug the phone now.
 You only need to run setup again if you delete the app.
 
 ## Step 3: Install LocalDevVPN
@@ -198,6 +194,7 @@ A paid Apple Developer account makes the app last a year instead of 7 days.
 | --- | --- |
 | Sideloadly doesn't show the iPhone | Unlock the phone, tap **Trust**, try another cable. On Windows, make sure iTunes from apple.com is installed. |
 | Waypoint won't open after a week | The 7 days are up and auto-refresh didn't run. Renew it by hand (see above). |
-| Setup says it can't find the app | Unlock the phone and run setup again. Make sure you added the app ID from the **Got bundle ID** line in Sideloadly's log to the end of the command. |
+| Setup says Waypoint isn't installed | Finish Step 1 first, unlock the phone, and run setup again. |
+| Setup says more than one copy is installed | Delete the copy you don't use, then run setup again. |
 | Setup keeps stopping at Developer Mode | Finish turning on Developer Mode after the restart, then run setup again. |
 | Waypoint says it can't connect | Open LocalDevVPN and make sure it says **Connected**, and join Wi-Fi. |
